@@ -1,0 +1,6 @@
+cenario,propria,biblioteca,diferenca_maxima_absoluta,pixels_diferentes
+A,"replica, arredondado, uint8","cv2 BORDER_REPLICATE, uint8",0,0
+B,"replica, TRUNCADO, uint8","cv2 BORDER_REPLICATE, uint8",1,31921
+C,"replica, arredondado, uint8","cv2 padrao (BORDER_REFLECT_101), uint8",23,957
+D,"zeros, arredondado, uint8","cv2 BORDER_CONSTANT, uint8",0,0
+E,"replica, float64 (sem arredondar)","cv2 BORDER_REPLICATE, float64",8.52651e-14,31791
