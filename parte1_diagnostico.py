@@ -10,8 +10,10 @@ Para cada imagem gera UMA figura composta com as 5 ferramentas do enunciado:
 Nenhum filtro e aplicado. Tambem imprime os numeros que vao para o relatorio
 e salva um CSV com as estatisticas.
 
-Uso:
+Uso (somente estatisticas das regioes, sem gerar figuras):
     python parte1_diagnostico.py degradadas saida
+Para tambem recriar as figuras:
+    python parte1_diagnostico.py degradadas saida --imagens
 Padrao: degradadas/  ->  saida/parte1/
 
 Para executar somente uma imagem:
@@ -28,11 +30,13 @@ import matplotlib.patches as patches
 import numpy as np
 from PIL import Image
 
-PASTA_IMG = sys.argv[1] if len(sys.argv) > 1 else "degradadas"
-PASTA_OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join("saida", "parte1")
+GERAR_IMAGENS = "--imagens" in sys.argv
+ARGS = [arg for arg in sys.argv[1:] if arg != "--imagens"]
+PASTA_IMG = ARGS[0] if len(ARGS) > 0 else "degradadas"
+PASTA_OUT = ARGS[1] if len(ARGS) > 1 else os.path.join("saida", "parte1")
 if PASTA_OUT in ("saida", "./saida", ".\\saida"):
     PASTA_OUT = os.path.join("saida", "parte1")
-SELECAO = sys.argv[3] if len(sys.argv) > 3 else None
+SELECAO = ARGS[2] if len(ARGS) > 2 else None
 
 # ----------------------------------------------------------------------------
 # CONFIGURACAO POR IMAGEM  (coordenadas em pixels, no formato (linha, coluna))
@@ -99,6 +103,7 @@ CONFIG = {
     ],
     "perfil": (128, 20, 236),
     "perfil_media_linhas": 9,
+    "transicao": (108, 136),
 },
 "07_xadrez_bordas_ruido": {
     "zoom": (10, 74, 10, 74),
@@ -215,8 +220,11 @@ def diagnosticar(nome, img, cfg, pasta_out):
         perfil_medio = img[a:b, pc0:pc1].astype(float).mean(axis=0)
     else:
         perfil_medio = None
-    info["perfil_largura_10_90"] = float(
-        largura_transicao(perfil_medio if perfil_medio is not None else perfil))
+    base = perfil_medio if perfil_medio is not None else perfil
+    if "transicao" in cfg:  # janela (c0, c1) com UM degrau, para medir a largura
+        t0, t1 = cfg["transicao"]
+        base = base[t0 - pc0:t1 - pc0]
+    info["perfil_largura_10_90"] = float(largura_transicao(base))
 
     # ====================== FIGURA ======================
     fig = plt.figure(figsize=(14, 8.5))
@@ -321,6 +329,16 @@ def main():
             print(f"[aviso] {caminho} nao encontrado, pulando")
             continue
         img = carregar(caminho)
+        if not GERAR_IMAGENS:
+            print("=" * 70)
+            print(nome)
+            for (nm, r0, r1, c0, c1) in cfg["regioes"]:
+                m, s, s_sem, pimp, npx = estat_regiao(img, r0, r1, c0, c1)
+                print(f"  regiao {nm:<16} [{r0}:{r1}, {c0}:{c1}]  media={m:7.2f}  "
+                      f"desvio={s:6.2f}  desvio s/imp={s_sem:6.2f}  %0/255={pimp:5.2f}")
+                linhas_csv.append([nome, nm, f"{r0}:{r1}", f"{c0}:{c1}", round(m, 2),
+                                   round(s, 2), round(s_sem, 2), round(pimp, 2)])
+            continue
         info, regs, saida = diagnosticar(nome, img, cfg, PASTA_OUT)
 
         print("=" * 70)

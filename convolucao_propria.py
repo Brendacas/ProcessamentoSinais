@@ -128,10 +128,11 @@ def main():
     ax[0].imshow(img, cmap="gray", vmin=0, vmax=255); ax[0].set_title("Imagem 01 original")
     ax[1].imshow(para_uint8_arredondado(g_rep), cmap="gray", vmin=0, vmax=255)
     ax[1].set_title("Convolucao propria (media 3x3, replica)", fontsize=9, pad=12)
-    ax[2].imshow(lib["rep"], cmap="gray", vmin=0, vmax=255)
-    ax[2].set_title("cv2.filter2D (BORDER_REPLICATE)", fontsize=9, pad=12)
-    im = ax[3].imshow(difs["C"], cmap="magma")
-    ax[3].set_title("|propria - cv2 padrao|  (cenario C)")
+    ax[2].imshow(lib["def"], cmap="gray", vmin=0, vmax=255)
+    ax[2].set_title("cv2.filter2D (padrao: BORDER_REFLECT_101)", fontsize=9, pad=12)
+    from scipy.ndimage import grey_dilation
+    im = ax[3].imshow(grey_dilation(difs["C"], size=7), cmap="magma")
+    ax[3].set_title("|propria - cv2 padrao| (borda engrossada)", fontsize=9, pad=12)
     fig.colorbar(im, ax=ax[3], fraction=0.046)
     for a in ax:
         a.axis("off")
