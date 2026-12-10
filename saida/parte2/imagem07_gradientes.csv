@@ -1,0 +1,5 @@
+operador,degradada (sem pre-filtro),gaussiano sigma=2 (Tabela 1),mediana 5x5 (melhor PSNR)
+Roberts,1.299,7.76,3.799
+Prewitt,1.915,8.276,5.415
+Sobel,1.851,8.237,5.343
+Laplaciano,1.052,3.234,2.407

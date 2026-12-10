@@ -1,0 +1,4 @@
+caso,pct_0,pct_255,impulsos_residuais,predio_claro_media,predio_claro_desvio,gramado_media,gramado_desvio,casaco_media,casaco_desvio
+degradada (sem filtro),5.248,3.29,8.325,203.648,46.046,157.692,36.771,30.176,44.334
+sequencia: mediana 3x3 -> gaussiano sigma=1,0.0,0.0,0.03,210.959,8.044,159.844,3.647,23.013,6.595
+inversa: gaussiano sigma=1 -> mediana 3x3,0.0,0.0,0.017,204.407,10.955,157.971,7.311,29.416,11.289
