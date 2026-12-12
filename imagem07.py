@@ -2,14 +2,6 @@
 Parte 2, item 5 - Imagem 07: filtros de gradiente (Roberts, Prewitt, Sobel, Laplaciano)
 aplicados (a) direto na imagem degradada e (b) na imagem pre-filtrada.
 
-Pre-filtros testados: o escolhido na Parte 1 (gaussiano) e o melhor da alternativa (mediana).
-Edite PRE_FILTROS abaixo para usar os parametros que deram o melhor resultado nas suas
-metricas (item 3).
-
-Como a 07 tem referencia, ha uma medida numerica: razao borda/fundo = magnitude media do
-gradiente sobre as bordas do tabuleiro / magnitude media fora delas. As bordas sao tiradas
-do gradiente de Sobel da imagem de referencia. Quanto maior a razao, mais o mapa mostra
-bordas e menos mostra ruido.
 
 Uso:
     python imagem07.py [pasta_degradadas] [pasta_referencia] [pasta_saida]
@@ -35,7 +27,6 @@ from parte2_filtros import achar_referencia, carregar, f_gaussiano, f_mediana  #
 
 NOME = "07_xadrez_bordas_ruido"
 
-# (rotulo, funcao).  Ajuste os parametros ao melhor resultado das suas metricas.
 PRE_FILTROS = [
     ("gaussiano sigma=2 (Tabela 1)", lambda im: f_gaussiano(im, 2)),
     ("mediana 5x5 (melhor PSNR)", lambda im: f_mediana(im, 5)),

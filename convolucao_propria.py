@@ -1,9 +1,6 @@
 """
 Parte 2, item 1 - Convolucao 2D propria (lacos) e comparacao com cv2.filter2D.
 
-A convolucao e programada com lacos sobre os pixels e sobre a mascara, sem usar
-nenhuma funcao pronta de filtragem. As bordas sao tratadas por replica ou por zeros
-(indices fora da imagem sao "presos" na borda, ou valem 0).
 Aplica-se a mascara de media 3x3 a imagem 01 e compara-se com cv2.filter2D.
 
 Uso:

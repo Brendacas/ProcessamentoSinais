@@ -1,15 +1,6 @@
 """
 Parte 2, item 4 - Imagem 04 (sem referencia): o criterio e a tarefa.
 
-Binariza com o limiar de Otsu (a) a imagem SEM pre-processamento e (b) o resultado
-dos filtros da Parte 1 (homomorfico, escolhido) e da alternativa (divisao pelo fundo),
-cada um com 3 valores do parametro, e compara.
-
-Sem referencia nao ha PSNR/SSIM. Como o texto e escuro sobre papel claro, um bom resultado
-deve ter fracao parecida de pixels pretos (tinta) na esquerda, no centro e na direita
-da pagina. Com iluminacao desigual, o limiar unico torna a esquerda quase toda preta e a
-direita quase toda branca. A tabela mostra a fracao de preto em tres faixas verticais.
-
 Uso:
     python imagem04.py [pasta_degradadas] [pasta_saida]
 Padrao: degradadas/  ->  saida/parte2/
@@ -29,7 +20,7 @@ from PIL import Image
 _args = sys.argv[1:]
 PASTA_DEG = _args[0] if len(_args) > 0 else "degradadas"
 PASTA_OUT = _args[1] if len(_args) > 1 else os.path.join("saida", "parte2")
-# parte2_filtros le sys.argv ao ser importado; deixamos so as pastas dele em paz
+# parte2_filtros le sys.argv ao ser importado; 
 sys.argv = [sys.argv[0], PASTA_DEG, "referencia", PASTA_OUT]
 from parte2_filtros import f_divisao_fundo, f_homomorfico  # noqa: E402
 
