@@ -1,73 +1,55 @@
 # Pré-processamento de Imagens: diagnóstico e escolha de filtros
- 
-Trabalho prático da disciplina Processamento de Sinais e Imagens (2026).
- 
+
+Trabalho prático de Processamento de Sinais e Imagens (2026), UESC.
+
 A proposta é diagnosticar a degradação de cada imagem antes de filtrar, escolher e justificar o filtro e, depois, verificar se a escolha foi acertada.
- 
+
 ## Andamento
- 
-- [x] Parte 1: diagnóstico das imagens
-- [x] Parte 2, item 1: convolução 2D própria
-- [ ] Parte 2: comparação de filtros e métricas (PSNR e SSIM)
-- [ ] Parte 3: síntese e discussão
- 
+
+- [x] Parte 1: diagnóstico das imagens 01 a 08 (e 09)
+- [x] Parte 2: convolução própria, filtros × alternativas, PSNR/SSIM, binarização (04), gradientes (07) e desafio (09)
+- [x] Parte 3: síntese e discussão (no relatório `Trabalho_Final_Brenda.pdf`)
+
 ## Estrutura
- 
+
 ```
 .
 ├── degradadas/              # imagens a processar (01 a 09)
 ├── referencia/              # versões sem degradação (exceto 04 e 09)
 ├── saida/
-│   ├── parte1/              # figuras de diagnóstico e estatísticas
-│   └── parte2/              # resultados da convolução
+│   ├── parte1/              # figuras de diagnóstico e regioes_estatisticas.csv
+│   └── parte2/              # figuras, metricas.csv e demais CSVs da Parte 2
 ├── parte1_diagnostico.py
-└── convolucao_propria.py
+├── convolucao_propria.py
+├── parte2_filtros.py
+├── imagem04.py
+├── imagem07.py
+├── imagem09.py
+├── requirements.txt
+└── Trabalho_Final_Brenda.pdf
 ```
- 
+
 ## Como executar
- 
-Requer Python 3.
- 
+
+Requer Python 3. Instalação das dependências:
+
 ```bash
-pip install numpy matplotlib pillow opencv-python
+pip install -r requirements.txt
 ```
- 
-### Parte 1: diagnóstico
- 
+
+Rode os comandos abaixo, na ordem, a partir da pasta do projeto. Todas as figuras e tabelas do relatório são geradas por eles.
+
 ```bash
-python parte1_diagnostico.py                          # todas as imagens
-python parte1_diagnostico.py degradadas saida 06      # somente a imagem 06
+python parte1_diagnostico.py degradadas saida --imagens   # Parte 1 (figuras + regioes_estatisticas.csv)
+python convolucao_propria.py                              # Parte 2.1: convolução própria
+python parte2_filtros.py degradadas referencia saida/parte2   # Parte 2.2/2.3: filtros e métricas (imagens 01 a 08)
+python imagem04.py degradadas saida/parte2                # Parte 2.4: binarização da imagem 04
+python imagem07.py degradadas referencia saida/parte2     # Parte 2.5: gradientes da imagem 07
+python imagem09.py degradadas saida/parte2                # Parte 2.6: desafio da imagem 09
 ```
- 
-Para cada imagem é gerada uma figura em `saida/parte1/` com:
- 
-1. imagem inteira e região ampliada
-2. histograma
-3. espectro de magnitude `log(1 + |F|)`
-4. média e desvio padrão de regiões homogêneas
-5. perfil de intensidade de uma linha
- 
-O arquivo `regioes_estatisticas.csv` é sobrescrito a cada execução e contém apenas as imagens processadas nela.
- 
-### Parte 2: convolução própria
- 
-```bash
-python convolucao_propria.py
-```
- 
-Aplica uma máscara de média 3×3 à imagem 01, usando laços, e compara o resultado com `cv2.filter2D`.
- 
-| Cenário | Comparação | Diferença máxima | Pixels diferentes |
-|---|---|---|---|
-| A | Borda por réplica, arredondado | 0 | 0 |
-| B | Réplica, truncado em vez de arredondado | 1 | 31921 |
-| C | Réplica contra a borda padrão do OpenCV (`BORDER_REFLECT_101`) | 23 | 957 |
-| D | Borda com zeros, arredondado | 0 | 0 |
-| E | Réplica em `float64` | 8,5 × 10⁻¹⁴ | 31791 |
- 
-Com o mesmo tratamento de borda e arredondamento, as saídas são idênticas. As diferenças vêm da conversão para inteiro (B), do tratamento de borda (C) e da precisão de ponto flutuante (E).
- 
+
+Sem a opção `--imagens`, `parte1_diagnostico.py` imprime só as estatísticas e grava o CSV, sem as figuras. Para uma única imagem (por exemplo, a 06): `python parte1_diagnostico.py degradadas saida --imagens 06`.
+
 ## Autora
- 
+
 Brenda Castro
- 
